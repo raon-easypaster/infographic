@@ -1,5 +1,12 @@
 window.ARCHIVE_DATA = [
   {
+    "fileName": "261220info.html",
+    "relativeURL": "2026/261220info.html",
+    "date": "2026-12-20",
+    "title": "성탄절을 기다리며",
+    "scripture": "누가복음 1:26-38"
+  },
+  {
     "fileName": "261213info.html",
     "relativeURL": "2026/261213info.html",
     "date": "2026-12-13",
