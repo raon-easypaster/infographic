@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>성탄절을 기다리며 - 라온동행교회</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ─── 팔레트: 대림 퍼플 × 웜골드 — 기다림과 소망 설교 분위기 ─── */
+:root {
+  --main:    #3F2A6B;   /* 대림 퍼플 */
+  --sub:     #6B4FA3;   /* 미디엄 퍼플 */
+  --accent:  #C9A84C;   /* 웜골드 */
+  --bg:      #FAF8FD;   /* 크림 화이트 */
+  --card:    #FFFFFF;
+  --text:    #241A38;
+  --muted:   #7A6F8F;
+  --light1:  #F0EBF8;
+  --light2:  #F5F0DC;
+  --border:  #DDD3EE;
+  --blockquote-bg: #F3EFF8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* ─── 공통 ─── */
+.wrapper { max-width: 700px; margin: 0 auto; padding: 0 16px 48px; }
+
+/* ① Hero Header */
+.hero {
+  background: linear-gradient(160deg, var(--main) 0%, var(--sub) 60%, #5A3F94 100%);
+  padding: 56px 32px 48px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.15);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -30px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.hero-church {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 10px;
+}
+.hero-series {
+  display: inline-block;
+  background: rgba(201,168,76,0.3);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+  border: 1px solid rgba(201,168,76,0.5);
+}
+.hero-title {
+  font-family: 'Gowun Batang', serif;
+  font-size: clamp(32px, 8vw, 52px);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.hero-scripture {
+  font-size: 14px;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 20px;
+}
+.hero-date {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+}
+.hero-divider {
+  width: 50px;
+  height: 3px;
+  background: var(--accent);
+  margin: 16px auto;
+  border-radius: 2px;
+}
+
+/* ② Scripture Context */
+.section { margin-top: 24px; }
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 28px 28px;
+  box-shadow: 0 2px 12px rgba(63,42,107,0.07);
+  border: 1px solid var(--border);
+}
+.scripture-card {
+  background: var(--main);
+  border-radius: 16px;
+  padding: 28px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.scripture-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  width: 5px; height: 100%;
+  background: var(--accent);
+}
+.scripture-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 12px;
+  padding-left: 14px;
+}
+.scripture-text {
+  font-family: 'Gowun Batang', serif;
+  font-size: 18px;
+  line-height: 1.9;
+  color: #FFFFFF;
+  padding-left: 14px;
+}
+.scripture-ref {
+  font-size: 12px;
+  color: rgba(255,255,255,0.55);
+  text-align: right;
+  margin-top: 12px;
+}
+
+/* ③ Main Logic Grid */
+.sec-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--sub);
+  margin-bottom: 14px;
+}
+.sec-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.point-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 2px 12px rgba(63,42,107,0.07);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.point-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.point-num {
+  min-width: 40px; height: 40px;
+  background: var(--main);
+  color: white;
+  font-size: 18px;
+  font-weight: 900;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.point-title {
+  font-family: 'Gowun Batang', serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--main);
+  line-height: 1.4;
+}
+.point-body {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.85;
+  margin-bottom: 14px;
+}
+blockquote.sermon-quote {
+  background: var(--blockquote-bg);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-family: 'Gowun Batang', serif;
+  font-size: 15px;
+  color: #2E2347;
+  line-height: 1.9;
+  position: relative;
+}
+blockquote.sermon-quote::before {
+  content: '"';
+  font-size: 48px;
+  color: var(--accent);
+  position: absolute;
+  top: -8px; left: 10px;
+  opacity: 0.3;
+  line-height: 1;
+}
+blockquote.sermon-quote .quote-ref {
+  display: block;
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.highlight-text {
+  background: var(--light2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 15px;
+  color: var(--main);
+  font-weight: 700;
+  line-height: 1.7;
+  margin: 12px 0;
+}
+.sub-list {
+  list-style: none;
+  padding: 0;
+}
+.sub-list li {
+  padding: 8px 0 8px 20px;
+  position: relative;
+  font-size: 15px;
+  color: var(--text);
+  border-bottom: 1px dashed var(--border);
+  line-height: 1.7;
+}
+.sub-list li:last-child { border-bottom: none; }
+.sub-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ④ Keywords */
+.tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.tag {
+  background: var(--light1);
+  border: 1px solid var(--border);
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+.tag.gold {
+  background: var(--light2);
+  border-color: var(--accent);
+  color: #7A5A0A;
+}
+
+/* ⑤ Conclusion Banner */
+.conclusion-banner {
+  background: linear-gradient(135deg, var(--main) 0%, #5A3F94 100%);
+  border-radius: 16px;
+  padding: 32px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.conclusion-banner::before {
+  content: '';
+  position: absolute;
+  right: -20px; top: -20px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.12);
+}
+.conclusion-eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.conclusion-msg {
+  font-family: 'Gowun Batang', serif;
+  font-size: clamp(17px, 4vw, 22px);
+  color: white;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.conclusion-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.8;
+}
+
+/* ⑥ Checklist */
+.checklist { list-style: none; padding: 0; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border);
+  cursor: pointer;
+}
+.checklist li:last-child { border-bottom: none; }
+.check-box {
+  min-width: 22px; height: 22px;
+  border: 2px solid var(--sub);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.check-box.checked {
+  background: var(--sub);
+  border-color: var(--sub);
+}
+.check-box.checked::after {
+  content: '✓';
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+.check-text {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.7;
+  transition: color 0.2s;
+}
+.check-text.done { color: var(--muted); text-decoration: line-through; }
+
+/* ⑦ Prayer */
+.prayer-box {
+  background: var(--light1);
+  border-radius: 14px;
+  padding: 24px 28px;
+  border: 1px solid var(--border);
+}
+.prayer-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.prayer-text {
+  font-family: 'Gowun Batang', serif;
+  font-size: 15px;
+  color: var(--text);
+  line-height: 2.0;
+  font-style: italic;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+/* 반응형 */
+@media (max-width: 500px) {
+  .hero { padding: 40px 20px 36px; }
+  .card, .point-card, .scripture-card { padding: 20px 18px; }
+  .conclusion-banner { padding: 24px 20px; }
+  .prayer-box { padding: 18px 18px; }
+}
+@media print {
+  body { background: white; }
+  .checklist li { cursor: default; }
+}
+</style>
+</head>
+<body data-scripture="누가복음 1:26-38">
+
+<div class="hero">
+  <div class="hero-church">라온동행교회  ·  쉬운목사 이광복</div>
+  <div class="hero-series">대림절</div>
+  <div class="hero-title">성탄절을 기다리며</div>
+  <div class="hero-divider"></div>
+  <div class="hero-scripture"><span class="scripture-badge">누가복음 1:26-38</span></div>
+  <div class="hero-date">2026년 12월 20일</div>
+</div>
+
+<div class="wrapper">
+
+<div class="section">
+  <div class="scripture-card">
+    <div class="scripture-label">오늘의 중심 말씀</div>
+    <div class="scripture-text">
+      "대저 하나님의 모든 말씀은<br>
+      능하지 못하심이 없느니라"<br>
+      "주의 여종이오니 말씀대로 내게 이루어지이다"
+    </div>
+    <div class="scripture-ref">누가복음 1:37-38 (개역개정)</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="card">
+    <div class="sec-label">📖 오늘의 출발</div>
+    <p class="point-body">
+      성탄절이 이제 닷새 앞으로 다가왔습니다. 성탄절이 다가오는 것은 알고 있습니다. 예수님이 태어나신 것을 기념하는 날이라는 것도 알고 있습니다. 하지만 그 사실을 아는 것과 그날을 마음으로 기다리는 것은 조금 다른 것 같습니다.
+    </p>
+    <p class="point-body">
+      오늘은 예수님의 탄생 소식을 처음 들었던 마리아를 함께 살펴봅니다. 그 소식을 받은 마리아의 모습을 보면서, 해마다 성탄을 맞는 우리의 마음도 돌아보려고 합니다.
+    </p>
+    <blockquote class="sermon-quote">
+      우리는 올해 성탄절을 어떻게 기다리고 있습니까? 예수님이 우리를 위해 이 땅에 오셨다는 소식이 지금 우리 마음에는 얼마나 큰 기쁨으로 다가오고 있습니까?
+    </blockquote>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-label">💡 세 가지 말씀</div>
+
+  <div class="point-card">
+    <div class="point-header">
+      <div class="point-num">1</div>
+      <div class="point-title">삶을 뒤흔든 소식이<br>익숙한 이야기가 되지 않았는지 돌아봅니다</div>
+    </div>
+    <p class="point-body">
+      천사 가브리엘은 갈릴리 나사렛에서 요셉과 약혼한 마리아에게 이르러 "은혜를 받은 자여 평안할지어다 주께서 너와 함께 하시도다"라고 인사합니다. 그리고 뜻밖의 소식을 전합니다. "보라 네가 잉태하여 아들을 낳으리니 그 이름을 예수라 하라."
+    </p>
+    <p class="point-body">
+      태어날 아들에 관한 설명은 더욱 놀랍습니다. 지극히 높으신 이의 아들이라 일컬어질 것이요, 다윗의 왕위를 받아 영원히 야곱의 집을 왕으로 다스리실 것이며, 그 나라가 무궁하리라는 것입니다. 하나님께서 다윗에게 주셨던 약속, 이사야 선지자가 전한 평강이 끝없이 이어질 것이라는 약속을 이루실 분이 오신다는 소식입니다.
+    </p>
+    <div class="highlight-text">
+      우리가 해마다 기념하는 성탄이 바로 이 사건입니다. 하나님께서 약속하신 구원을 이루시려고 아들을 보내셨습니다.
+    </div>
+    <p class="point-body">
+      그런데 해마다 듣는 이야기라서 놀라움은 희미해질 수 있습니다. 마리아가 등장하고, 요셉이 등장하고, 베들레헴과 구유 이야기가 이어진다는 것도 이미 압니다.
+    </p>
+    <blockquote class="sermon-quote">
+      여러 번 들었다고 해서 이 은혜가 작아지는 것은 아닙니다. 열 번을 듣고 백 번을 들어도 여전히 우리에게 생명을 주는 소식입니다.
+    </blockquote>
+    <p class="point-body">
+      마리아에게는 삶을 뒤흔드는 소식이었던 말씀이, 우리에게는 성탄절이면 듣는 익숙한 이야기가 되어 버리지는 않았는지 돌아보아야 합니다.
+    </p>
+  </div>
+
+  <div class="point-card">
+    <div class="point-header">
+      <div class="point-num">2</div>
+      <div class="point-title">정직하게 묻고,<br>일을 이루시는 분께 삶을 맡깁니다</div>
+    </div>
+    <p class="point-body">
+      마리아는 이해되지 않는 것을 그냥 넘어가지 않았습니다. 자신이 알고 있는 현실과 천사가 전하는 소식 사이에 큰 간격이 있었기에 묻습니다. "나는 남자를 알지 못하니 어찌 이 일이 있으리이까."
+    </p>
+    <p class="point-body">
+      천사의 대답의 중심은 하나님이셨습니다. 성령께서 행하실 것이고, 하나님의 능력이 이루실 것이며, 늙어서 아들을 잉태한 엘리사벳의 이야기를 들려주며 이렇게 말합니다. "대저 하나님의 모든 말씀은 능하지 못하심이 없느니라."
+    </p>
+    <ul class="sub-list">
+      <li>이해되지 않는 마음을 숨긴 채 이해한 척할 필요는 없습니다. 하나님께 정직하게 물을 수 있습니다.</li>
+      <li>하나님께서 우리의 모든 질문에 우리가 원하는 만큼 설명해 주시는 것은 아닙니다.</li>
+      <li>마리아는 앞일을 다 알지 못했지만, 이 일을 이루시는 분이 누구신지는 들었습니다.</li>
+    </ul>
+    <div class="highlight-text">
+      "주의 여종이오니 말씀대로 내게 이루어지이다."
+    </div>
+    <p class="point-body">
+      이 고백을 너무 쉽게 읽고 지나가지 않았으면 좋겠습니다. 생각으로만 동의하고 끝낼 수 있는 일이 아니었습니다. 자신의 몸으로 아이를 품고, 출산하고, 어머니로서 살아가야 했습니다. 그 모든 앞날을 아직 다 알지 못하면서도 마리아는 자신의 삶을 하나님께 맡겼습니다.
+    </p>
+    <blockquote class="sermon-quote">
+      성탄의 소식은 이렇게 한 사람의 삶 깊숙이 들어왔습니다.
+    </blockquote>
+  </div>
+
+  <div class="point-card">
+    <div class="point-header">
+      <div class="point-num">3</div>
+      <div class="point-title">다시, 성탄 —<br>우리를 찾아오신 주님 앞에 섭니다</div>
+    </div>
+    <p class="point-body">
+      천사가 떠난 뒤에도 마리아의 시간은 계속되었습니다. 이어지는 이야기에서 마리아는 서둘러 엘리사벳을 찾아가고, 하나님을 찬양합니다. "내 영혼이 주를 찬양하며 내 마음이 하나님 내 구주를 기뻐하였음은." 아직 예수님이 태어나시기 전, 앞으로의 모든 일이 해결된 뒤도 아닙니다.
+    </p>
+    <div class="highlight-text">
+      마리아의 기다림에는 말씀에 대한 응답이 있었고, 만남이 있었고, 찬양이 있었습니다.
+    </div>
+    <p class="point-body">
+      설교자는 올해 성탄시 「다시, 성탄」(부제 '알림이 쉬지 않는 세상에서')을 쓰며 자기 마음을 돌아보았습니다. 휴대전화에는 계속 새로운 소식이 들어오고, AI에게 물으면 곧바로 답이 돌아오지만 무엇이 진짜인지 헤아리기 어려운 분주한 삶입니다.
+    </p>
+    <blockquote class="sermon-quote">
+      수많은 알림을 뚫고<br>
+      울리는 나팔소리<br>
+      그 진리의 빛이<br>
+      낮은 구유로 오셨도다<br><br>
+      그 빛 앞에 서서<br>
+      굴레를 벗는 나
+      <span class="quote-ref">「다시, 성탄」 — 알림이 쉬지 않는 세상에서</span>
+    </blockquote>
+    <p class="point-body">
+      "진리의 빛은 내 눈에서 멀어지고"라는 구절은 주님께서 떠나셨다는 뜻이 아닙니다. 제 눈이 다른 곳을 향하고 있었다는 고백입니다. 그래서 다시 성탄입니다. 매년 돌아오는 이 절기가 다시 주님을 바라보라고 알려 줍니다.
+    </p>
+    <p class="point-body">
+      올해 성탄은 라온동행교회에도 특별한 날입니다. 2016년 12월 25일에 시작된 교회가 10주년을 맞습니다. 빛으로 오신 예수님을 따라 세상에 그리스도의 사랑과 복음을 비추는 교회로 살아가자는 마음으로 성탄절에 교회를 시작했습니다.
+    </p>
+    <ul class="sub-list">
+      <li>우리는 누구의 이야기를 들어 주었습니까?</li>
+      <li>누구의 아픔 곁에 머물렀습니까?</li>
+      <li>우리를 만난 사람이 그리스도의 사랑을 조금이라도 알게 되었습니까?</li>
+      <li>우리 삶에서 전해지는 복음이 있었습니까?</li>
+    </ul>
+    <p class="point-body">
+      그 모든 것을 가지고 다시 주님 앞에 서야 합니다. 10주년을 맞는 우리에게도 "말씀대로 내게 이루어지이다"라는 마리아의 고백이 필요합니다. 하나님께서 베푸신 은혜를 기억하며 앞으로의 시간도 그분께 맡기는 것입니다.
+    </p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="card">
+    <div class="sec-label">🏷 핵심 키워드</div>
+    <div class="tags-wrap">
+      <span class="tag gold">#성탄을기다리며</span>
+      <span class="tag">#마리아</span>
+      <span class="tag gold">#말씀대로내게이루어지이다</span>
+      <span class="tag">#익숙함속의놀라움</span>
+      <span class="tag">#다시성탄</span>
+      <span class="tag gold">#그빛앞에서다</span>
+      <span class="tag">#설립10주년</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="conclusion-banner">
+    <div class="conclusion-eyebrow">결론 & 한 문장 메시지</div>
+    <div class="conclusion-msg">
+      이번 성탄에는<br>우리 모두 그 빛 앞에 섰으면 좋겠습니다.
+    </div>
+    <div class="conclusion-sub">
+      마리아는 하나님께서 전하신 말씀을 받고 주님의 탄생을 기다렸습니다.<br>
+      우리는 이미 이루어진 그 은혜를 알고 성탄을 맞이합니다.<br>
+      우리를 위해 오신 예수 그리스도를 기뻐하며,<br>
+      그 크신 은혜를 마음에 새기며 성탄을 기다립시다.
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="card">
+    <div class="sec-label">✅ 이번 주 실천 체크리스트</div>
+    <ul class="checklist" id="checklist">
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">바쁜 하루 가운데 잠깐이라도 말씀 앞에 앉아 누가복음의 성탄 이야기를 천천히 읽습니다.</span>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">찬송 한 곡을 가사를 생각하며 부르거나, 마음을 글(시)로 적어 봅니다.</span>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">가족과 함께 예수님께서 왜 우리에게 오셨는지 이야기해 봅니다.</span>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">남은 닷새 동안 감사의 마음을 전하고, 누군가를 위해 기도합니다.</span>
+      </li>
+      <li onclick="toggleCheck(this)">
+        <div class="check-box"></div>
+        <span class="check-text">생각나는 사람에게 연락해 그의 이야기를 들어 주며, 한 사람에게 다가가 봅니다.</span>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div class="section">
+  <div class="prayer-box">
+    <div class="prayer-label">🙏 마무리 기도</div>
+    <div class="prayer-text">
+      우리를 위해 오신 주님,<br>
+      해마다 듣는 소식이라고 무심히 넘기지 않게 하소서.<br>
+      삶이 바쁘다는 이유로 주님을 생각하는 일을 미루지 않게 하시고,<br>
+      마리아처럼 말씀 앞에 정직하게 묻고 주께 삶을 맡기게 하소서.<br>
+      설립 10주년을 맞는 우리 교회가 처음 품었던 마음을 다시 붙들고<br>
+      주님의 사랑과 복음을 이웃에게 전하게 하소서.<br>
+      주님의 이름으로 기도합니다. 아멘.
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  라온동행교회 | 쉬운목사 이광복<br>
+  누가복음 1:26-38 | 2026년 12월 20일
+</div>
+
+</div>
+
+<script>
+function toggleCheck(li) {
+  const box = li.querySelector('.check-box');
+  const txt = li.querySelector('.check-text');
+  box.classList.toggle('checked');
+  txt.classList.toggle('done');
+  saveState();
+}
+function saveState() {
+  const items = document.querySelectorAll('#checklist li');
+  const state = Array.from(items).map(li => li.querySelector('.check-box').classList.contains('checked'));
+  try { localStorage.setItem('sermon_checklist_20261220', JSON.stringify(state)); } catch(e) {}
+}
+function loadState() {
+  try {
+    const state = JSON.parse(localStorage.getItem('sermon_checklist_20261220') || '[]');
+    const items = document.querySelectorAll('#checklist li');
+    state.forEach((checked, i) => {
+      if (checked && items[i]) {
+        items[i].querySelector('.check-box').classList.add('checked');
+        items[i].querySelector('.check-text').classList.add('done');
+      }
+    });
+  } catch(e) {}
+}
+loadState();
+</script>
+</body>
+</html>
